@@ -33,7 +33,7 @@
       const drift = progress * progress * (3 - 2 * progress);
       clouds.forEach((cloud, index) => {
         cloud.style.transform = `translate(${(index ? 1 : -1) * drift * 115}%, ${-drift * 28}%)`;
-        cloud.style.opacity = 1 - drift;
+        cloud.style.opacity = 1 - drift * drift;
       });
       flakes.forEach((flake, index) => {
         flake.style.transform = `translate(${(index % 2 ? 1 : -1) * drift * (30 + index * 12)}px, ${-drift * (20 + index * 4)}px)`;
