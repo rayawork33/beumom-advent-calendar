@@ -17,21 +17,19 @@
   height: auto;
   filter: drop-shadow(0 0 12px rgba(255, 245, 211, .8));
 }
-.chapter { position: relative; }
 .skye-snow {
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(420px, 65vh);
+  position: fixed;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: 10;
 }
 .skye-cloud {
   position: absolute;
-  top: 9%;
-  left: -12%;
-  width: 72%;
-  height: 49%;
+  top: 14%;
+  left: -22%;
+  width: 74%;
+  height: 42%;
   border-radius: 47% 53% 48% 52%;
   background: linear-gradient(160deg, rgba(255, 255, 255, .97), rgba(219, 230, 238, .9));
   border: 1px solid rgba(139, 161, 179, .62);
@@ -39,7 +37,7 @@
   backdrop-filter: blur(8px);
   will-change: transform, opacity;
 }
-.skye-cloud + .skye-cloud { left: auto; right: -12%; top: 32%; }
+.skye-cloud + .skye-cloud { left: auto; right: -22%; top: 43%; }
 .skye-flake {
   position: absolute;
   border-radius: 50%;

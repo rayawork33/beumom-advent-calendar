@@ -1,45 +1,47 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const scenes = [...document.querySelectorAll('.story-sticky, .chapter')].map(section => {
-    const snow = document.createElement('div');
-    snow.className = 'skye-snow';
-    snow.setAttribute('aria-hidden', 'true');
-    snow.innerHTML = '<span class="skye-cloud"></span><span class="skye-cloud"></span>';
+  const sections = [...document.querySelectorAll('.scroll-story, .chapter')];
+  const snow = document.createElement('div');
+  snow.className = 'skye-snow';
+  snow.setAttribute('aria-hidden', 'true');
+  snow.innerHTML = '<span class="skye-cloud"></span><span class="skye-cloud"></span>';
+  const clouds = [...snow.children];
 
-    const flakes = Array.from({length: 16}, (_, index) => {
-      const flake = document.createElement('i');
-      flake.className = 'skye-flake';
-      flake.style.left = (7 + index * 23 % 88) + '%';
-      flake.style.top = (9 + index * 17 % 77) + '%';
-      flake.style.width = flake.style.height = (2 + index % 4) + 'px';
-      snow.append(flake);
-      return flake;
-    });
-    section.append(snow);
-    return {section, snow, clouds: [...snow.querySelectorAll('.skye-cloud')], flakes};
+  const flakes = Array.from({length: 22}, (_, index) => {
+    const flake = document.createElement('i');
+    flake.className = 'skye-flake';
+    flake.style.left = (5 + index * 23 % 90) + '%';
+    flake.style.top = (5 + index * 17 % 90) + '%';
+    flake.style.width = flake.style.height = (2 + index % 4) + 'px';
+    snow.append(flake);
+    return flake;
   });
+  document.body.append(snow);
 
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => value * value * (3 - 2 * value);
   let frame;
   function draw() {
     frame = undefined;
-    const viewport = innerHeight;
-    for (const {section, snow, clouds, flakes} of scenes) {
-      const {top} = section.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (viewport * .92 - top) / (viewport * .75)));
-      snow.style.visibility = progress === 1 ? 'hidden' : 'visible';
-      if (progress === 1 || top > viewport) continue;
+    // Use the next visible section to drive one viewport-wide reveal.
+    const position = sections.map(section => section.getBoundingClientRect().top / innerHeight)
+      .find(top => top > .12 && top < 1.15);
+    snow.hidden = position === undefined;
+    if (snow.hidden) return;
 
-      const drift = progress * progress * (3 - 2 * progress);
-      clouds.forEach((cloud, index) => {
-        cloud.style.transform = `translate(${(index ? 1 : -1) * drift * 115}%, ${-drift * 28}%)`;
-        cloud.style.opacity = 1 - drift * drift;
-      });
-      flakes.forEach((flake, index) => {
-        flake.style.transform = `translate(${(index % 2 ? 1 : -1) * drift * (30 + index * 12)}px, ${-drift * (20 + index * 4)}px)`;
-        flake.style.opacity = 1 - drift;
-      });
-    }
+    const arrival = ease(clamp((1.15 - position) / .25));
+    const drift = ease(clamp((.9 - position) / .78));
+    clouds.forEach((cloud, index) => {
+      const direction = index ? 1 : -1;
+      cloud.style.transform = `translate(${direction * drift * 105}%, ${-drift * 32}%)`;
+      cloud.style.opacity = arrival * (1 - drift * drift);
+    });
+    flakes.forEach((flake, index) => {
+      const direction = index % 2 ? 1 : -1;
+      flake.style.transform = `translate(${direction * drift * (35 + index * 11)}px, ${-drift * (20 + index * 4)}px)`;
+      flake.style.opacity = arrival * (1 - drift);
+    });
   }
   function scheduleDraw() {
     if (frame === undefined) frame = requestAnimationFrame(draw);
