@@ -1,0 +1,50 @@
+.advent-guides {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0px, 1vw, 14px);
+  width: min(660px, 100%);
+  margin: 34px auto 0;
+}
+.advent-guides .hero-fox { width: 65%; margin: 0; }
+.hero-skye {
+  width: 35%;
+  background: radial-gradient(ellipse, #daeefa 0%, transparent 70%);
+}
+.hero-skye img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(255, 245, 211, .8));
+}
+.chapter { position: relative; }
+.skye-snow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(420px, 65vh);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+.skye-cloud {
+  position: absolute;
+  top: 9%;
+  left: -12%;
+  width: 72%;
+  height: 49%;
+  border-radius: 47% 53% 48% 52%;
+  background: radial-gradient(ellipse, rgba(243, 249, 253, .87), rgba(216, 226, 234, .24) 62%, transparent 74%);
+  backdrop-filter: blur(8px);
+  mask-image: radial-gradient(ellipse, black 35%, transparent 72%);
+  will-change: transform, opacity;
+}
+.skye-cloud + .skye-cloud { left: auto; right: -12%; top: 32%; }
+.skye-flake {
+  position: absolute;
+  border-radius: 50%;
+  background: #fffdf2;
+  box-shadow: 0 0 10px 2px rgba(255, 222, 155, .66);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skye-snow { display: none; }
+}
