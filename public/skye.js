@@ -30,17 +30,18 @@
     snow.hidden = position === undefined;
     if (snow.hidden) return;
 
-    const arrival = ease(clamp((1.15 - position) / .25));
+    const rise = ease(clamp((1.15 - position) / .25));
+    const entryOffset = (1 - rise) * 100;
     const drift = ease(clamp((.9 - position) / .78));
     clouds.forEach((cloud, index) => {
       const direction = index ? 1 : -1;
-      cloud.style.transform = `translate(${direction * drift * 105}%, ${-drift * 32}%)`;
-      cloud.style.opacity = arrival * (1 - drift * drift);
+      cloud.style.transform = `translate(${direction * drift * 105}%, calc(${entryOffset}vh - ${drift * 32}%))`;
+      cloud.style.opacity = 1 - drift * drift;
     });
     flakes.forEach((flake, index) => {
       const direction = index % 2 ? 1 : -1;
-      flake.style.transform = `translate(${direction * drift * (35 + index * 11)}px, ${-drift * (20 + index * 4)}px)`;
-      flake.style.opacity = arrival * (1 - drift);
+      flake.style.transform = `translate(${direction * drift * (35 + index * 11)}px, calc(${entryOffset}vh - ${drift * (20 + index * 4)}px))`;
+      flake.style.opacity = 1 - drift;
     });
   }
   function scheduleDraw() {
